@@ -1,0 +1,58 @@
+# SURF Research Cloud {#sec-research-cloud}
+
+[SURF Research Cloud](https://portal.live.surfresearchcloud.nl/) provides access to rented computing resources for research. You can create a workspace with a Linux terminal, a Linux graphical desktop, or a prepared software solution. Prepared solutions are configured to be ready to use and may include Jupyter Notebook or other software that runs on Linux.
+
+## Getting started
+
+Onboarding is arranged with team ITS Surf Research Cloud. As part of onboarding, you receive a dedicated wallet with a starting budget. The wallet is used to pay for Research Cloud resources.
+
+The Research Cloud portal has the following main pages:
+
+- [Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces): view and create workspaces and storage.
+- [Profile](https://portal.live.surfresearchcloud.nl/profile/details): view your collaborations and upload your public SSH key.
+- [Wallets](https://portal.live.surfresearchcloud.nl/wallet): view the wallets available to you.
+- [Catalog](https://portal.live.surfresearchcloud.nl/catalog/catalogItems): browse available catalog items, including software solutions.
+- [Development](https://portal.live.surfresearchcloud.nl/development/components): build your own prepared workspace software solutions and make accessible in Catalog.
+
+## Create a workspace
+
+1. Open the [Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces).
+2. Select **Create workspace**. The Dashboard also provides a quick action to **Create new storage**.
+3. Select the collaboration for the workspace, then select where the workspace should belong within that collaboration.
+4. Select the wallet that should pay for the workspace. Credits will be deducted from this wallet while the workspace is running.
+5. Select a workspace software solution. The [Catalog](https://portal.live.surfresearchcloud.nl/catalog/catalogItems) lists the available solutions. If a solution is not available for you to select, request access to it through the Catalog portal; it may then become available during workspace creation.
+6. Select a cloud flavour. This determines the underlying computing resources for the workspace. Configure the available options, such as the number of CPU cores and operating system.
+7. Enter a workspace name and hostname. The hostname must be unique.
+8. Submit the request and wait for the workspace to be provisioned. When it is ready, it will appear in the Dashboard, where you can access and use it.
+
+## Workspace types and access
+
+The available workspace software solutions may provide:
+
+- a Linux terminal;
+- a Linux graphical user interface (GUI);
+- a prepared software environment, such as Jupyter Notebook or another Linux-based application (e.g. R-Studio, Matlab, etc.).
+
+The connection method depends on the workspace. Prepared software solutions are commonly accessed in a browser over HTTPS, with password and time-based one-time password (TOTP) verification. For workspaces that support SSH, upload your public SSH key in [Profile](https://portal.live.surfresearchcloud.nl/profile/details). Follow the connection instructions provided for the specific workspace.
+
+## Credits and running costs
+
+Workspace costs depend on the selected cloud flavour and how long the workspace is running. CPU-core costs multiply with the number of cores: for example, at 1 credit per core per hour, a workspace with 1 core uses 1 credit per hour, while one with 4 cores uses 4 credits per hour. Check the applicable rate before launching a workspace and choose resources with your available budget in mind.
+
+To stop compute credits being deducted when you are not using a workspace, **pause the workspace**. A running workspace continues to incur hourly compute costs. Check the workspace and storage details for any costs that may apply separately.
+
+For official rates, see page 22 of the [SURF 2026 services price list (PDF)](https://www.surf.nl/files/2025-10/sf_diensten26_en_web_v2.pdf). Rates and terms may change, so check the current price list and the portal before creating resources.
+
+## Manage your profile and wallets
+
+In [Profile](https://portal.live.surfresearchcloud.nl/profile/details), you can see the collaborations you belong to and upload your public SSH key for SSH access to supported workspaces.
+
+In [Wallets](https://portal.live.surfresearchcloud.nl/wallet), you can see the wallets available to you. During onboarding, you receive a dedicated wallet with a starting budget. When creating a workspace, select the wallet from which its running costs should be deducted.
+
+## Build a prepared solution
+
+Use [Development](https://portal.live.surfresearchcloud.nl/development/components) to build your own prepared workspace software solution when the available Catalog options do not meet your needs.
+
+---
+
+**Author:** Adam el Kassimi
