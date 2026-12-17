@@ -4,9 +4,12 @@ project:
 book:
   title: "IRAS Research Data Management Guidelines"
   author:
-    - "Inka Pieterson"
-    - "Marthe Knijff"
     - "Zimbo Boudewijns"
+    - "Adam El Kassimi"
+    - "Marthe Knijff"
+    - "Inka Pieterson"
+    - "Lloyd Roga"
+    - "Carmel Suchard"
   date: last-modified
   # cover-image: fig/uu-logo-en-geenwitruimte.png
   search: true
