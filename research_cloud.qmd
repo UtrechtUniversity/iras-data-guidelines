@@ -1,6 +1,12 @@
 # SURF Research Cloud {#sec-research-cloud}
 
-[SURF Research Cloud](https://portal.live.surfresearchcloud.nl/) provides access to rented computing resources for research. You can create a workspace with a Linux terminal, a Linux graphical desktop, or a prepared software solution, such as Jupyter Notebook or other Linux software.
+[SURF Research Cloud](https://portal.live.surfresearchcloud.nl/) lets researchers create remote computing environments for their work. A **workspace** is a remote computer in a data centre that you access over the internet. Depending on its configuration, it can provide a Linux terminal, a graphical desktop, or a prepared environment such as Jupyter Notebook.
+
+Use SURF Research Cloud when you need to:
+
+- Run analyses that exceed your computer’s available processing power or memory.
+- Use a prepared software environment (such as RStudio or MATLAB).
+- Share a computing environment with collaborators from other institutes, with access configured for the project.
 
 ## Getting started at Utrecht University
 
@@ -10,7 +16,13 @@ VRE costs are pay-per-use. If you do not have a budget, RDM Support can help you
 
 ## Research Cloud or SURF SANE?
 
-Research Cloud offers configurable workspaces for research software, computing and collaboration. [SURF SANE](https://www.surf.nl/en/services/compute/sane) is intended for controlled analysis of sensitive data and may be more appropriate when a data provider requires strict access or result-export controls. This is only a general distinction: consult RDM Support and the data provider before using either service for sensitive or confidential data. Suitability depends on the data and the specific service configuration.
+The right analysis environment depends on your computing needs, collaboration requirements and the sensitivity of your data.
+
+The **O drive** is shared storage; the analysis runs on your computer. It may be sufficient if your computer can handle the analysis and the data can be stored there. A **virtual research environment (VRE)** provides a remote computing environment with configurable resources and software. Consider one if you need more computing power or memory, a prepared software environment, or a shared workspace with collaborators from other institutes.
+
+**SURF Research Cloud** provides configurable workspaces for research computing and collaboration. [SURF SANE](https://www.surf.nl/en/services/compute/sane) is intended for controlled analysis of sensitive data and may be more suitable when a data provider requires strict access or result-export controls. This is a general distinction; suitability depends on the data and service configuration. Check with RDM Support and the data provider before choosing an environment.
+
+The broader [Analyzing data](https://github.com/UtrechtUniversity/iras-data-guidelines/blob/main/during_analyzing.qmd) chapter compares the main analysis environment options, including the O drive, VREs and anDREa at UMC Utrecht.
 
 ## Research Cloud portal
 
@@ -24,23 +36,38 @@ The portal’s main pages are:
 
 ## Create a workspace
 
-1. Open the [Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces) and select **Create workspace**. You can also select **Create new storage**.
-2. Select the collaboration and the location within that collaboration for the workspace.
-3. Select the wallet that should pay for the workspace.
-4. Select a software solution from the [Catalog](https://portal.live.surfresearchcloud.nl/catalog/catalogItems). If you cannot select a solution, request access through the Catalog portal.
-5. Select a cloud flavour and configure the available resources, such as CPU cores and operating system.
-6. Enter a workspace name and unique hostname, then submit the request.
-7. When provisioning is complete, access the workspace from the Dashboard.
+Researchers generally create workspaces themselves in the Research Cloud portal after completing onboarding. RDM Support can help you choose a suitable Catalog item and configuration, and advise on access or custom requirements. There is no single workspace configuration that suits every project. Catalog items provide prepared software environments; if you are unsure what to select, ask RDM Support before launching resources. See the UU guide to [creating a workspace](https://utrechtuniversity.github.io/vre-docs/docs/manuals/creating.html) and the [workspace catalogue](https://utrechtuniversity.github.io/vre-docs/docs/workspace-catalogue.html).
+
+A workspace has its own disk, which is roughly 15–100 GB depending on the Catalog item. Data stored only on this disk may be deleted when the workspace expires or is deleted. Create a separate **storage volume** if you need more storage or want files to remain available when you delete or replace a workspace. You can attach the volume to a workspace; it is a separate resource and is not a backup. See the UU guide to [creating a storage volume](https://utrechtuniversity.github.io/vre-docs/docs/first-steps.html#sec-create-storage-volume).
+
+A typical workflow is:
+
+1. Open the [Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces) and select **Create workspace**. Create a storage volume separately if needed.
+2. Select the collaboration for your project and the wallet that should pay for the resources.
+3. Select a software solution from the [Catalog](https://portal.live.surfresearchcloud.nl/catalog/catalogItems). If you cannot select a solution, request access through the Catalog portal or ask RDM Support.
+4. Select the cloud provider and configure the resources offered for that solution, such as CPU cores and memory. UU guidance recommends **SURF HPC** for most cases. Use the Catalog item’s defaults unless you know your project needs different settings; larger configurations cost more.
+5. Enter a workspace name and unique hostname, check the expiry date, and submit the request.
+6. When provisioning is complete, access the workspace from the Dashboard. This may take several minutes.
 
 ## Workspace types and access
 
-Solutions may provide a Linux terminal, a graphical desktop, or a prepared environment such as Jupyter Notebook, RStudio or MATLAB. The connection method depends on the workspace. Some solutions are accessed in a browser over HTTPS, sometimes with password and time-based one-time password (TOTP) verification. For SSH-enabled workspaces, upload your **public** SSH key in [Profile](https://portal.live.surfresearchcloud.nl/profile/details) and follow that workspace’s connection instructions. Never share your private SSH key or password.
+Solutions may provide a command-line terminal, a graphical desktop, or a prepared environment such as Jupyter Notebook, RStudio or MATLAB. The access method depends on the specific workspace, not just its operating system.
+
+Open the workspace from the [Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces) and follow its access instructions. Use browser access when the workspace provides a web application or desktop in the browser. Use SSH for command-line access or file transfer when it is supported. Use RDP only if the workspace instructions provide an RDP connection; this typically requires a remote desktop client.
+
+For SSH-enabled workspaces, upload your **public** SSH key in [Profile](https://portal.live.surfresearchcloud.nl/profile/details). Never share your private SSH key or password. See the [UU access guide](https://utrechtuniversity.github.io/vre-docs/docs/first-steps.html#sec-logging-in-to-your-workspace) for details.
 
 ## Team access and data
 
-Workspaces are associated with a collaboration. Follow UU’s onboarding guidance or ask RDM Support how to set up project access, including SRAM access where applicable. Use individual accounts and review membership when the project team changes.
+Workspaces are associated with a collaboration. To add a collaborator, follow [UU’s onboarding guidance](https://utrechtuniversity.github.io/vre-docs/docs/onboarding.html) or ask [RDM Support](https://www.uu.nl/en/research/research-data-management/tools/software-and-computing/virtual-research-environments) about project access, including [SRAM access](https://servicedesk.surf.nl/wiki/display/IAM/SURF+Research+Access+Management) where applicable. Use individual accounts and review membership when the team changes. See the [Research Cloud Dashboard](https://portal.live.surfresearchcloud.nl/dashboard/workspaces) for workspace access and management.
 
-Before uploading research data, confirm that the chosen environment and storage are approved for the data’s sensitivity and any provider restrictions. Workspace and storage are separate resources; check where data is stored, who can access it, and what backup, retention and recovery arrangements apply. Do not assume that pausing a workspace backs up data or stops storage charges. Confirm these details with RDM Support or the relevant service provider.
+Before uploading research data, confirm that the environment and storage are approved for the data’s sensitivity and any provider restrictions. Check where data are stored, who can access them, and what backup, retention and recovery arrangements apply. Workspace and storage are separate resources; pausing a workspace does not necessarily back up data or stop storage charges. Confirm details with RDM Support or the service provider.
+
+To transfer data between your computer and a workspace, use `scp` for individual files or `rsync` for directories, where SSH access is available. See the [UU data-transfer guide](https://utrechtuniversity.github.io/vre-docs/docs/manuals/ssh-data-transfer-methods.html).
+
+To transfer data to or from YODA, use an [iRODS client](https://www.uu.nl/en/research/yoda/guide-to-yoda/accessing-yoda) or [iBridges](https://www.uu.nl/en/research/yoda/guide-to-yoda/accessing-yoda/using-ibridges-to-access-yoda), a Python package for working with iRODS.
+
+Use Git to version-control code, such as scripts and notebooks—not to transfer large or sensitive research datasets. See the [UU guide to using Git on SURF Research Cloud](https://utrechtuniversity.github.io/vre-docs/docs/manuals/git-clone.html). Do not store confidential research data in GitHub or GitLab unless explicitly approved.
 
 ## Credits and running costs
 
@@ -61,6 +88,10 @@ There is no need to create a new workspace on a fixed schedule. Reuse it while i
 ## Build a prepared solution
 
 Use [Development](https://portal.live.surfresearchcloud.nl/development/components) to build a prepared workspace software solution when the available Catalog options do not meet your needs.
+
+## GitHub and version control
+
+Using GitHub to version-control a project depends on the workspace and the environment you are using. You may need to install or configure Git or another suitable client, then authenticate to access private repositories or push changes. Public repositories can often be cloned without authentication. Many online tutorials cover specific platforms and use cases; see the [UU guide to using Git on SURF Research Cloud](https://utrechtuniversity.github.io/vre-docs/docs/manuals/git-clone.html) for guidance relevant to Research Cloud.
 
 ---
 
